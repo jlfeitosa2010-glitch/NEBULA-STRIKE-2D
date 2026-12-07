@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NÉBULA STRIKE 2D — ULTIMATE</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+<div id="hurt-flash"></div>
+<div id="nuke-flash"></div>
+
+<div id="hud" class="hidden">
+  <div id="hud-left">
+    <div class="bar-label">INTEGRIDADE</div>
+    <div class="bar bar-hp"><div id="hp-fill"></div></div>
+    <div class="bar-label label-sh">ESCUDO</div>
+    <div class="bar bar-sh"><div id="sh-fill"></div></div>
+    <div class="dash-row">
+      <span class="bar-label label-dash">IMPULSO</span>
+      <div class="bar bar-mini"><div id="dash-fill"></div></div>
+      <span id="dash-txt">x1</span>
+    </div>
+  </div>
+  <div id="hud-center">
+    <div id="wave-label">ONDA 1</div>
+    <div id="boss-wrap" class="hidden">
+      <div id="boss-name">COLOSSO // NÚCLEO HOSTIL</div>
+      <div id="boss-bar"><div id="boss-fill"></div></div>
+    </div>
+  </div>
+  <div id="hud-right">
+    <div id="score">0</div>
+    <div id="hi">RECORDE 0</div>
+    <div id="killc">ABATES 0</div>
+    <div id="combo-wrap">
+      <span id="combo-x">x1.0</span>
+      <div class="bar bar-mini bar-combo"><div id="combo-fill"></div></div>
+    </div>
+  </div>
+  <div id="weapon-hud">
+    <span id="weapon-name">PULSO</span>
+    <div class="bar bar-mini"><div id="weapon-fill"></div></div>
+  </div>
+  <div id="radar-wrap">
+    <div id="radar-label">RADAR TÁTICO</div>
+    <canvas id="radar" width="140" height="140"></canvas>
+  </div>
+  <div id="hint">P PAUSA · M SOM</div>
+</div>
+
+<div id="announce"></div>
+
+<div id="menu" class="screen">
+  <div class="briefing">
+    <div class="boot-line">// SISTEMA DE DEFESA v12.0 — MOTOR 2D ATIVO <span class="caret">▮</span></div>
+    <div class="title-block">
+      <div class="title-sub">PROTOCOLO DE DEFESA ORBITAL</div>
+      <h1 class="game-title">NÉBULA<br><span>STRIKE</span><span class="badge-ult">ULTIMATE</span><span class="badge-2d">2D</span></h1>
+    </div>
+    <p class="tag">O enxame voltou. Sobreviva às ondas, escolha melhorias após cada setor limpo e destrua o Colosso. Roda offline, leve como um laser.</p>
+    <div class="controls">
+      <div class="ctl"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>movimentar</span></div>
+      <div class="ctl"><kbd>MOUSE</kbd><span>mirar</span></div>
+      <div class="ctl"><kbd>CLIQUE</kbd><span>atirar (segure)</span></div>
+      <div class="ctl"><kbd>ESPAÇO</kbd><span>impulso evasivo</span></div>
+      <div class="ctl"><kbd>P</kbd><span>pausar</span></div>
+      <div class="ctl"><kbd>M</kbd><span>som liga/desliga</span></div>
+    </div>
+    <button id="btn-start" class="btn">▶ INICIAR MISSÃO</button>
+    <div class="menu-foot">RECORDE LOCAL: <b id="menu-hi">0</b> · 100% OFFLINE</div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="panel">
+    <h2>SISTEMA PAUSADO</h2>
+    <p class="panel-sub">O enxame aguarda.</p>
+    <div id="pause-ups"></div>
+    <button id="btn-resume" class="btn">RETOMAR</button>
+    <button id="btn-quit" class="btn ghost">ABANDONAR MISSÃO</button>
+  </div>
+</div>
+
+<div id="upgrades" class="screen hidden">
+  <div class="up-box">
+    <div class="up-title">SETOR LIMPO — ESCOLHA UMA MELHORIA</div>
+    <div id="up-cards"></div>
+    <button id="btn-skip" class="btn ghost">PULAR (+500 PTS)</button>
+  </div>
+</div>
+
+<div id="gameover" class="screen hidden">
+  <div class="panel over">
+    <div class="over-tag">// TRANSMISSÃO PERDIDA</div>
+    <h2 class="over-title">NAVE DESTRUÍDA</h2>
+    <div id="new-record" class="record hidden">★ NOVO RECORDE ★</div>
+    <div class="stats">
+      <div><span>PONTUAÇÃO</span><b id="st-score">0</b></div>
+      <div><span>RECORDE</span><b id="st-hi">0</b></div>
+      <div><span>ONDAS</span><b id="st-waves">0</b></div>
+      <div><span>ABATES</span><b id="st-kills">0</b></div>
+      <div><span>COMBO MÁXIMO</span><b id="st-combo">x0</b></div>
+      <div><span>PRECISÃO</span><b id="st-acc">0%</b></div>
+    </div>
+    <div id="st-ups"></div>
+    <div class="panel-btns">
+      <button id="btn-retry" class="btn">↻ REIMPLANTAR</button>
+      <button id="btn-menu" class="btn ghost">MENU</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
